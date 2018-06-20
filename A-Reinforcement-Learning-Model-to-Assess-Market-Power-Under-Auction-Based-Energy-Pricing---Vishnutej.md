@@ -102,12 +102,14 @@
 
 1. 논문에서 제시하는 framework는 2가지 layer를 가지고있다.
 2. outer layer는 learning을 수행, inner layer는 auction과 AC-OPF procedure를 수행한다.
-(1) DA energy market을 위한 parameter들을 초기화 한다.
-(2) System state는 t - 1 day의 demand 와 price를 이용해서 예측된다
-(3) 기존의 **R-value**를 따라서 generators (agents) 들은 bid decision을 수행한다.
-(4) actual DA demand는 auction-OPF program으로 보내지는 bid decisions에 따라 simulated 된다.
-(5) OPF solution으로 얻어지는 least cost dispatch에 대응되는 **price** 와 **quantities** 는 각 generator(agent)의 reward calculation으로 보내진다.
-(6) generator에서 계산된 reward에 따라서 agent들은 자신의 **R-value**를 업데이트 한다.
+
+* DA energy market을 위한 parameter들을 초기화 한다.
+* System state는 t - 1 day의 demand 와 price를 이용해서 예측된다
+* 기존의 **R-value**를 따라서 generators (agents) 들은 bid decision을 수행한다.
+* actual DA demand는 auction-OPF program으로 보내지는 bid decisions에 따라 simulated 된다.
+* OPF solution으로 얻어지는 least cost dispatch에 대응되는 **price** 와 **quantities** 는 각 generator(agent)의 reward calculation으로 보내진다.
+* generator에서 계산된 reward에 따라서 agent들은 자신의 **R-value**를 업데이트 한다.
  **R-value**가 수렴하지 않았다면 (2)번으로 복귀 한다. 만약 수렴한다면 (7)번으로 진행한다.
-(7) **R-value**는 더이상 업데이트 되지 않고 학습된 **R-value**에 의거하여 행동을 수행한다
-(*) learnt phase의 완료는 average rewards for each generator를 생산한다.
+* **R-value**는 더이상 업데이트 되지 않고 학습된 **R-value**에 의거하여 행동을 수행한다
+* learnt phase의 완료는 average rewards for each generator를 생산한다.
+
