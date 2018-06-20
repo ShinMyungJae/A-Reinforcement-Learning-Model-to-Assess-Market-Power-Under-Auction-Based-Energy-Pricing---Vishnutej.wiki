@@ -21,14 +21,14 @@
 9. Average reward criterion을 사용할 때는 nonzero-sum game에서 언제나 equilibrium이 존재한다. 그러나 이것은 "irreducible game"과 같은 특정 상황에 한정된다.
 10. DA energy market에서의 Markov chain은 irreducible하다. bidding 전략의 어떤 조합에 대해서도 DA market의 모든 state들은 ergodic class를 형성한다.
 
-[GAME THEORETIC MODEL FOR DAY-AHEAD ENERGY MARKET]
+**[GAME THEORETIC MODEL FOR DAY-AHEAD ENERGY MARKET]**
 
 1. DA market에서는 multiple generator들이 network에 power를 공급하기 위해서 bidding 을 수행한다.
 2. t day에 generators는 t+1 day를 위한 bidding을 수행한다.
 3. t-1 day의 system state로 구성된 actual load 와 price 는 t+1 day의 bidding을 위해 사용된다.
 4. (forcasted load condition, price, quantity bid)를 사용해서 "optimal power flow (OPF)"는 "least cost dispatch quantities 와 bus prices"를 결정합니다.
 
-[MARKOV CHAIN AND CMDP MODEL]
+**[MARKOV CHAIN AND CMDP MODEL]**
 
 1.  _**B**_ :: the set of buses in network. _**B**_(s) 는 supply buses 의 subset
 2.  _**N**_(i) :: _**B**_(s) 의 supply bus _i_ 에서의 generator의 수
@@ -54,7 +54,7 @@
 21. CMDP 는 game 참여자들의 bid로부터 reward드들을 계산하는 것을 요구한다.
 22. t day의 bidding decision 을 위한 reward는 t+1 day의 price 와 quantity 로부터 결정된다.
 
-[CALCULATION OF REWARDS BY SOLVING OPTIMAL POWER FLOW PROBLEM]
+**[CALCULATION OF REWARDS BY SOLVING OPTIMAL POWER FLOW PROBLEM]**
 
 1. Reward는 generators들이 market에서 얻는 (price X quantity supplied) 가 된다.
 2. Price 와 Quantities at bus 는 network의 OPF solution에 의해 결정된다.
@@ -70,13 +70,13 @@
 12. ![](https://user-images.githubusercontent.com/12042494/41646119-f38bc3d8-74ad-11e8-812f-a0fc3b7f400a.png) 
 13. ![](https://user-images.githubusercontent.com/12042494/41646225-2e12612e-74ae-11e8-8e5d-77e922d1b640.png)
 
-[CMDP MODEL SOLUTION STRATEGY]
+**[CMDP MODEL SOLUTION STRATEGY]**
 
 1. RL-based approach는 simulation model을 사용하여 transition probability matrices 대신 dynamics system을 다룹니다.
 2. Simulation model은 random variable의 probability distribution을 상대적으로 쉽게 구해낼 수 있다.
 3. 그러나, diffusion wavelet-based function approximation과 같은 RL의 확장성을 증가시키기 위해 연구되고 있다.
 
-[OVERVIEW OF RL APPROACH]
+**[OVERVIEW OF RL APPROACH]**
 
 1. 기본적으로 RL은 "Bellman equation" 과 "stochastic approximation theory"로 구성되어 있다.
 2. 어떤 learning model 이든지 아래의 4가지 요소를 가지고 있다.
@@ -93,5 +93,21 @@
     * **R-value**를 업데이트할 때 **learning rate**를 사용해서 slowly하게 update가 이루어 지도록 한다.
     * 이 결과로 인해 agent들은 state에서 **R-value**에 따라 action을 선택하며, 다른 action을 선택하며 학습 할 수 있도록 "exploration rate"를 사용해서 learning step을 구성한다.
     * learning step이 진행됨에 따라 **learning rate**와 **exploration rate**는 점점 사라지는 decay 방식을 사용한다.
+4. ![](https://user-images.githubusercontent.com/12042494/41648268-630db8f6-74b3-11e8-939b-983b72d44a34.png)
+5. 위와 같은 학습 과정에서 **R-value**가 converge(수렴)하게 되면 각각의 agent들을 위한 stable bidding policy를 찾기위해서 **R-value**가 사용됩니다.
 
- 
+**[AVERAGE REWARD RL ALGORITHM FOR CMDP MODEL]**
+
+![](https://user-images.githubusercontent.com/12042494/41648703-9f000750-74b4-11e8-9f4c-4b4dc0129e08.png)
+
+1. 논문에서 제시하는 framework는 2가지 layer를 가지고있다.
+2. outer layer는 learning을 수행, inner layer는 auction과 AC-OPF procedure를 수행한다.
+(1) DA energy market을 위한 parameter들을 초기화 한다.
+(2) System state는 t - 1 day의 demand 와 price를 이용해서 예측된다
+(3) 기존의 **R-value**를 따라서 generators (agents) 들은 bid decision을 수행한다.
+(4) actual DA demand는 auction-OPF program으로 보내지는 bid decisions에 따라 simulated 된다.
+(5) OPF solution으로 얻어지는 least cost dispatch에 대응되는 **price** 와 **quantities** 는 각 generator(agent)의 reward calculation으로 보내진다.
+(6) generator에서 계산된 reward에 따라서 agent들은 자신의 **R-value**를 업데이트 한다.
+ **R-value**가 수렴하지 않았다면 (2)번으로 복귀 한다. 만약 수렴한다면 (7)번으로 진행한다.
+(7) **R-value**는 더이상 업데이트 되지 않고 학습된 **R-value**에 의거하여 행동을 수행한다
+(*) learnt phase의 완료는 average rewards for each generator를 생산한다.
