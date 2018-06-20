@@ -84,4 +84,14 @@
     * learning agent (market participants)
     * set of actions for agent (action space)
     * system response (participant rewards)
+3. 3개의 participants가 존재하는 market을 가정해본다.
+    * Decision-making epoch에서 system state 가 _s_ 일때, 3 개의 참여자들은 각자 action 하나를 action space에서 선택한다.
+    * 참여자들의 action에 의해 system의 state 는 _s'_ 가 된다.
+    * 참여자들의 action 집합 vector (a0와 resulting state transition froms _s_ to _s'_ 로 인해 참여자(agents)들은 reward를 얻는다.
+    * 이때 reward 는 r( _s_, _a_ , _s'_) 로 표기한다.
+    * reward를 바탕으로 learning agents들은 reinforcement value 인 **R-value**를 사용해서 ( _s_ , _a_ )에 대한 정보를 업데이트한다.
+    * **R-value**를 업데이트할 때 **learning rate**를 사용해서 slowly하게 update가 이루어 지도록 한다.
+    * 이 결과로 인해 agent들은 state에서 **R-value**에 따라 action을 선택하며, 다른 action을 선택하며 학습 할 수 있도록 "exploration rate"를 사용해서 learning step을 구성한다.
+    * learning step이 진행됨에 따라 **learning rate**와 **exploration rate**는 점점 사라지는 decay 방식을 사용한다.
 
+ 
