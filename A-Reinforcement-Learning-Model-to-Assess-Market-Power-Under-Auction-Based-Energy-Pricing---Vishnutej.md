@@ -69,4 +69,19 @@
 11. ![](https://user-images.githubusercontent.com/12042494/41646014-a9726fae-74ad-11e8-848b-47823f40b627.png)
 12. ![](https://user-images.githubusercontent.com/12042494/41646119-f38bc3d8-74ad-11e8-812f-a0fc3b7f400a.png) 
 13. ![](https://user-images.githubusercontent.com/12042494/41646225-2e12612e-74ae-11e8-8e5d-77e922d1b640.png)
-14. 
+
+[CMDP MODEL SOLUTION STRATEGY]
+
+1. RL-based approach는 simulation model을 사용하여 transition probability matrices 대신 dynamics system을 다룹니다.
+2. Simulation model은 random variable의 probability distribution을 상대적으로 쉽게 구해낼 수 있다.
+3. 그러나, diffusion wavelet-based function approximation과 같은 RL의 확장성을 증가시키기 위해 연구되고 있다.
+
+[OVERVIEW OF RL APPROACH]
+
+1. 기본적으로 RL은 "Bellman equation" 과 "stochastic approximation theory"로 구성되어 있다.
+2. 어떤 learning model 이든지 아래의 4가지 요소를 가지고 있다.
+    * system envirionment
+    * learning agent (market participants)
+    * set of actions for agent (action space)
+    * system response (participant rewards)
+
