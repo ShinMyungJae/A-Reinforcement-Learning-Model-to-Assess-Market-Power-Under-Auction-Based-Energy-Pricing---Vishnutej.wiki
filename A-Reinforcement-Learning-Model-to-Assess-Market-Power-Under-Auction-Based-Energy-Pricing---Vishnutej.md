@@ -36,5 +36,11 @@
 4. _G_(i) :: supply bus _i_ 의 generators set 으로 {1, ... , _N_(i)} 
 5. _L_ = :: network 내의 loads 의 set 으로 {1, ..., _M_}
 6. System state for the t day 는 _**X(t)**_ 로 표기하며, vector of load _q(t)_, price _p(t)_ 이다. 즉, _**X(t)**_ = {_q(t)_,_p(t)_}
-7. 
+7. loads와 price들의 possible values 의 range는 Q와 P로 나눈다. 
+8. System state space 
+![](https://user-images.githubusercontent.com/12042494/41639671-bf8d9a5c-7499-11e8-948f-9d9d02181dd4.png) 24는 day의 hours를 의미한다.
+9. 이 논문의 모델은 Q와 P를 model accuarcy에 따라 조절할 수있으나, accuracy와 computation needs에 따라 적절하게 조절하는 것이 필요하다
+10. DA market의 state transition 을 위한 stochastic process는 ![](https://user-images.githubusercontent.com/12042494/41639940-daf5b346-749a-11e8-879d-fdbcac50407a.png) 로 표현된다.
+11. 이 논문의 machine learning based solution approach 는 simulation model을 사용한다. 이런 simulation based model은 auction-based pricing과 OPF-based dispatch를 위한 solution methods들을 쉽게 통합한다.
+12. 그러므로, 복잡하게 state transition probability를 계산할 필요가없다.
 
