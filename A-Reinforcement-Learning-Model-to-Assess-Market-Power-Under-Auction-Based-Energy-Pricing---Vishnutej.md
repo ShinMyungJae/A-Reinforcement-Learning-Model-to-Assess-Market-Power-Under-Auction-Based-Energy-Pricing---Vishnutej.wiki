@@ -43,4 +43,30 @@
 10. DA market의 state transition 을 위한 stochastic process는 ![](https://user-images.githubusercontent.com/12042494/41639940-daf5b346-749a-11e8-879d-fdbcac50407a.png) 로 표현된다.
 11. 이 논문의 machine learning based solution approach 는 simulation model을 사용한다. 이런 simulation based model은 auction-based pricing과 OPF-based dispatch를 위한 solution methods들을 쉽게 통합한다.
 12. 그러므로, 복잡하게 state transition probability를 계산할 필요가없다.
+13. well-defined simulation-based machine learning approach가 stochastic decision-making problem을 효과적으로 풀 수 있음을 보여준다.
+14. t day에서의 bid decision vector 는 ![](https://user-images.githubusercontent.com/12042494/41644748-f8910dba-74a9-11e8-9737-cb682b13551f.png)
+15. ![](https://user-images.githubusercontent.com/12042494/41644796-2098de5a-74aa-11e8-9c33-225d268aa6cc.png)
+16. generators에 의해 bid parameters의 daily selection이 이루어지는 것을 stochastic bidding process에 포함시킨다.
+17. decision process로써 이 stochastic process를 ![](https://user-images.githubusercontent.com/12042494/41645016-b3fd02ca-74aa-11e8-9ec9-71f5f34ed92d.png) 나타낸다.
+18. D(t) 는 t day에 선택된 decision vector
+19. D(t)_l 은 비협조적인 방법으로 generator들에 의해서 결정되므로, bidding 시나리오 joint process X and D 는 stochastic game으로 모델링된다.
+20. 그리고 이 모델이 CMDP 모델이다.
+21. CMDP 는 game 참여자들의 bid로부터 reward드들을 계산하는 것을 요구한다.
+22. t day의 bidding decision 을 위한 reward는 t+1 day의 price 와 quantity 로부터 결정된다.
 
+[CALCULATION OF REWARDS BY SOLVING OPTIMAL POWER FLOW PROBLEM]
+
+1. Reward는 generators들이 market에서 얻는 (price X quantity supplied) 가 된다.
+2. Price 와 Quantities at bus 는 network의 OPF solution에 의해 결정된다.
+3. Network 내에 1개 이상의 generator를 가진 경우, price는 auction 결과와 supply quantities에 의해서 영향을 받게 된다.
+4. nonlinear OPF model의 iterative solution은 supply allocation을 minimize the cost를 하는 방향으로 결정한다.
+5. 그러나 이런 minimize cost는 auction 전략에 따라 달라지므로, OPF 와 auction 은 같이 고려되어야 한다.
+6. 이 논문에서는 AC-OPF로 active power demand ( 실질적인 power에 대한 수요 )를 충족시키는 total cost를 minimize하는 것을 모델로 한다.
+7. ![](https://user-images.githubusercontent.com/12042494/41645860-30f5b54a-74ad-11e8-8c16-49242fbe1ae5.png)
+8. ![](https://user-images.githubusercontent.com/12042494/41645889-46371430-74ad-11e8-9539-eb60d0355de7.png) 는 bus j 에서의 clearing price ( Auction 알고리즘의 payment )가 된다.
+9. ![](https://user-images.githubusercontent.com/12042494/41645931-6aafc802-74ad-11e8-9e85-05875166b140.png) 는 bus j 에 allocated된 supply quantity는 generator들에게 bid prices에 기반하여 나누어 진다.
+10. 모든 generator들은 자신의 bid 값을 가지므로 OPF objective function이 아래와 같이 변할 수 있다.
+11. ![](https://user-images.githubusercontent.com/12042494/41646014-a9726fae-74ad-11e8-848b-47823f40b627.png)
+12. ![](https://user-images.githubusercontent.com/12042494/41646119-f38bc3d8-74ad-11e8-812f-a0fc3b7f400a.png) 
+13. ![](https://user-images.githubusercontent.com/12042494/41646225-2e12612e-74ae-11e8-8e5d-77e922d1b640.png)
+14. 
